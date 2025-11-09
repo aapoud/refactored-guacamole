@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海洋危机 - 海洋守护者</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .crisis-section {
+            padding: 80px 0 50px;
+        }
+        .crisis-card {
+            border-left: 4px solid #0d6efd;
+            transition: all 0.3s ease;
+        }
+        .crisis-card:hover {
+            transform: translateX(5px);
+        }
+        .crisis-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .stat-badge {
+            font-size: 0.9rem;
+            margin: 0.2rem;
+        }
+        .impact-level {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .impact-high { background-color: #f8d7da; color: #721c24; }
+        .impact-medium { background-color: #fff3cd; color: #856404; }
+        .impact-low { background-color: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                🌊 海洋守护者
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="crisis.html">海洋危机</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="action.html">保护行动</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gallery.html">科普画廊</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">关于我们</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面内容 -->
+    <div class="crisis-section">
+        <div class="container">
+            <!-- 页面标题 -->
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h1 class="display-4 text-primary">海洋危机</h1>
+                    <p class="lead">了解海洋面临的严峻挑战，是保护行动的第一步</p>
+                </div>
+            </div>
+
+            <!-- 塑料污染危机 -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="card crisis-card shadow-sm">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h3 class="text-danger">🥤 塑料污染危机</h3>
+                                    <p class="card-text">塑料垃圾已成为海洋生态系统的头号杀手，每年有超过800万吨塑料进入海洋，相当于每分钟就有一卡车塑料倒入海中。</p>
+                                    
+                                    <div class="mb-3">
+                                        <span class="impact-level impact-high">严重影响</span>
+                                        <span class="badge bg-danger stat-badge">800万吨/年</span>
+                                        <span class="badge bg-warning stat-badge">100万只海鸟死亡</span>
+                                        <span class="badge bg-info stat-badge">700种生物受影响</span>
+                                    </div>
+                                    
+                                    <h5>主要影响：</h5>
+                                    <ul>
+                                        <li>海洋生物误食塑料导致死亡</li>
+                                        <li>形成巨大的海洋垃圾带</li>
+                                        <li>塑料分解为微塑料进入食物链</li>
+                                        <li>影响渔业和旅游业发展</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <img src='img/4.jpg' 
+                                         class="img-fluid rounded" alt="塑料污染">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 气候变化影响 -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="card crisis-card shadow-sm">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h3 class="text-warning">🔥 气候变化影响</h3>
+                                    <p class="card-text">全球变暖导致海水温度上升、酸化加剧，对海洋生态系统造成毁灭性打击。</p>
+                                    
+                                    <div class="mb-3">
+                                        <span class="impact-level impact-high">严重影响</span>
+                                        <span class="badge bg-danger stat-badge">温度上升1.1°C</span>
+                                        <span class="badge bg-warning stat-badge">pH值下降0.1</span>
+                                        <span class="badge bg-info stat-badge">50%珊瑚白化</span>
+                                    </div>
+                                    
+                                    <h5>主要表现：</h5>
+                                    <ul>
+                                        <li>珊瑚礁大规模白化和死亡</li>
+                                        <li>海平面上升威胁沿海社区</li>
+                                        <li>海洋酸化影响贝类生长</li>
+                                        <li>物种分布格局改变</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <img src='img/1.jpg' 
+                                         class="img-fluid rounded" alt="珊瑚白化">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 过度捕捞问题 -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="card crisis-card shadow-sm">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h3 class="text-info">🎣 过度捕捞问题</h3>
+                                    <p class="card-text">不可持续的捕捞 practices 正在耗尽海洋渔业资源，威胁海洋食物网的平衡。</p>
+                                    
+                                    <div class="mb-3">
+                                        <span class="impact-level impact-medium">中度影响</span>
+                                        <span class="badge bg-primary stat-badge">90%鱼类过度捕捞</span>
+                                        <span class="badge bg-secondary stat-badge">每年1.5万亿条鱼</span>
+                                    </div>
+                                    
+                                    <h5>严重后果：</h5>
+                                    <ul>
+                                        <li>鱼类种群数量急剧下降</li>
+                                        <li>破坏海洋食物链完整性</li>
+                                        <li>影响沿海居民生计</li>
+                                        <li>兼捕导致非目标物种死亡</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <img src='img/3.jpg' 
+                                         class="img-fluid rounded" alt="过度捕捞">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 污染与富营养化 -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="card crisis-card shadow-sm">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h3 class="text-success">☠️ 污染与富营养化</h3>
+                                    <p class="card-text">农业径流、工业废水和生活污水导致海洋富营养化，形成死亡区。</p>
+                                    
+                                    <div class="mb-3">
+                                        <span class="impact-level impact-medium">中度影响</span>
+                                        <span class="badge bg-success stat-badge">500+死亡区</span>
+                                        <span class="badge bg-dark stat-badge">24.5万平方公里</span>
+                                    </div>
+                                    
+                                    <h5>主要问题：</h5>
+                                    <ul>
+                                        <li>化肥径流导致藻类大量繁殖</li>
+                                        <li>消耗水中氧气形成死亡区</li>
+                                        <li>工业废水含有毒重金属</li>
+                                        <li>影响海洋生物生存环境</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <img src='img/5.jpeg' 
+                                         class="img-fluid rounded" alt="赤潮污染">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 数据统计表格 -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-0">海洋危机数据统计</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>危机类型</th>
+                                            <th>影响程度</th>
+                                            <th>年增长量</th>
+                                            <th>受影响物种</th>
+                                            <th>恢复时间</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>塑料污染</td>
+                                            <td><span class="impact-level impact-high">严重</span></td>
+                                            <td>800万吨</td>
+                                            <td>700+种</td>
+                                            <td>数百年</td>
+                                        </tr>
+                                        <tr>
+                                            <td>气候变化</td>
+                                            <td><span class="impact-level impact-high">严重</span></td>
+                                            <td>温度+0.18°C/10年</td>
+                                            <td>全部海洋生物</td>
+                                            <td>数个世纪</td>
+                                        </tr>
+                                        <tr>
+                                            <td>过度捕捞</td>
+                                            <td><span class="impact-level impact-medium">中度</span></td>
+                                            <td>1.5万亿条鱼/年</td>
+                                            <td>90%商业鱼类</td>
+                                            <td>数十年</td>
+                                        </tr>
+                                        <tr>
+                                            <td>化学污染</td>
+                                            <td><span class="impact-level impact-medium">中度</span></td>
+                                            <td>未统计</td>
+                                            <td>全部海洋生物</td>
+                                            <td>数十年</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 海洋守护者团队. 版权所有.</p>
+            <p class="mb-0">让我们共同守护这片蓝色星球</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/backToTop.js"></script>
+</body>
+</html>

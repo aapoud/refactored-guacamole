@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科普画廊 - 海洋守护者</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .gallery-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://via.placeholder.com/1920x400/17a2b8/ffffff?text=海洋之美');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            margin-top: 56px;
+        }
+        .gallery-item {
+            position: relative;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 2rem 1rem 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        .filter-buttons {
+            margin: 2rem 0;
+        }
+        .filter-btn {
+            margin: 0.2rem;
+        }
+        .species-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        .species-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+        .species-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .status-endangered { color: #dc3545; }
+        .status-vulnerable { color: #fd7e14; }
+        .status-least-concern { color: #198754; }
+    </style>
+    <style>
+        /* 灯箱样式 */
+        #imageModal .modal-content {
+            background: transparent;
+            box-shadow: none;
+        }
+        
+        #imageModal .modal-header {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 1060;
+        }
+        
+        #imageModal .btn-close {
+            background: rgba(0,0,0,0.5);
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+        
+        #imageModal .btn-close:hover {
+            opacity: 1;
+        }
+        
+        .image-caption {
+            background: rgba(0,0,0,0.7);
+            border-radius: 0 0 10px 10px;
+        }
+        
+        /* 为画廊图片添加点击效果 */
+        .gallery-item {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-info fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                🌊 海洋守护者
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="crisis.html">海洋危机</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="action.html">保护行动</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="gallery.html">科普画廊</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">关于我们</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="gallery-hero">
+        <div class="container">
+            <h1 class="display-4 fw-bold">海洋科普画廊</h1>
+            <p class="lead">探索海洋的奇妙世界，了解生命的多样性</p>
+        </div>
+    </section>
+
+    <!-- 画廊筛选 -->
+    <section class="container my-5">
+        <div class="row">
+            <div class="col-12 text-center">
+                <div class="filter-buttons">
+                    <button class="btn btn-outline-primary filter-btn active" onclick="filterGallery('all')">
+                        全部展示
+                    </button>
+                    <button class="btn btn-outline-primary filter-btn" onclick="filterGallery('marine-life')">
+                        海洋生物
+                    </button>
+                    <button class="btn btn-outline-primary filter-btn" onclick="filterGallery('ecosystem')">
+                        生态系统
+                    </button>
+                    <button class="btn btn-outline-primary filter-btn" onclick="filterGallery('pollution')">
+                        污染现状
+                    </button>
+                    <button class="btn btn-outline-primary filter-btn" onclick="filterGallery('conservation')">
+                        保护成果
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 图片画廊 -->
+        <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content bg-transparent border-0">
+                    <div class="modal-header border-0 pb-0">
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center p-0">
+                        <img id="modalImage" src="" alt="" class="img-fluid rounded">
+                        <div class="image-caption text-white mt-2 p-3">
+                            <h5 id="modalTitle"></h5>
+                            <p id="modalDescription" class="mb-0"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" id="galleryContainer">
+            <!-- 海洋生物图片 -->
+            <div class="col-lg-4 col-md-6 gallery-item" data-category="marine-life">
+                <img src='img/9.jpg' alt="珊瑚礁">
+                <div class="gallery-caption">
+                    <h5>珊瑚礁生态系统</h5>
+                    <p class="mb-0">海洋中的热带雨林，养育着25%的海洋生物</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 gallery-item" data-category="marine-life">
+                <img src='img/10.jpg' alt="海豚">
+                <div class="gallery-caption">
+                    <h5>智慧的海豚</h5>
+                    <p class="mb-0">海洋中的高智商生物，具有复杂的社会行为</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 gallery-item" data-category="marine-life">
+                <img src='img/11.jpg' alt="海龟">
+                <div class="gallery-caption">
+                    <h5>古老的海龟</h5>
+                    <p class="mb-0">已在地球上生存了1亿年，如今面临生存危机</p>
+                </div>
+            </div>
+
+            <!-- 生态系统图片 -->
+            <div class="col-lg-4 col-md-6 gallery-item" data-category="ecosystem">
+                <img src='img/13.jpg' alt="红树林">
+                <div class="gallery-caption">
+                    <h5>红树林海岸</h5>
+                    <p class="mb-0">重要的海岸生态系统，保护海岸线免受侵蚀</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 gallery-item" data-category="ecosystem">
+                <img src='img/14.jpg' alt="海草床">
+                <div class="gallery-caption">
+                    <h5>海草床</h5>
+                    <p class="mb-0">海洋生物的育苗场和栖息地</p>
+                </div>
+            </div>
+
+            <!-- 污染现状图片 -->
+            <div class="col-lg-4 col-md-6 gallery-item" data-category="pollution">
+                <img src='img/6.jpg' alt="塑料污染">
+                <div class="gallery-caption">
+                    <h5>塑料污染</h5>
+                    <p class="mb-0">海洋中的塑料垃圾威胁着海洋生物的生命</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 gallery-item" data-category="pollution">
+                <img src='img/15.jpg' alt="石油泄漏">
+                <div class="gallery-caption">
+                    <h5>石油泄漏</h5>
+                    <p class="mb-0">对海洋生态系统造成毁灭性打击</p>
+                </div>
+            </div>
+
+            <!-- 保护成果图片 -->
+            <div class="col-lg-4 col-md-6 gallery-item" data-category="conservation">
+                <img src='img/16.jpg' alt="清洁行动">
+                <div class="gallery-caption">
+                    <h5>海滩清洁</h5>
+                    <p class="mb-0">志愿者们在行动，还海洋以洁净</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 gallery-item" data-category="conservation">
+                <img src='img/17.jpg' alt="保护区内">
+                <div class="gallery-caption">
+                    <h5>海洋保护区</h5>
+                    <p class="mb-0">为海洋生物提供安全的栖息环境</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 海洋生物百科 -->
+    <section class="container my-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2>海洋生物百科</h2>
+                <p class="text-muted">认识这些美丽的海洋居民</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="species-card">
+                    <div class="species-icon">🐋</div>
+                    <h5>蓝鲸</h5>
+                    <p class="text-muted">地球上最大的动物</p>
+                    <span class="badge bg-danger">濒危物种</span>
+                    <p class="mt-2 small">长度可达33米，重量达181吨，主要以磷虾为食。</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="species-card">
+                    <div class="species-icon">🦈</div>
+                    <h5>大白鲨</h5>
+                    <p class="text-muted">海洋顶级捕食者</p>
+                    <span class="badge bg-warning">易危物种</span>
+                    <p class="mt-2 small">以其体型和攻击性闻名，是海洋生态系统的重要调节者。</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="species-card">
+                    <div class="species-icon">🐢</div>
+                    <h5>玳瑁海龟</h5>
+                    <p class="text-muted">美丽的珊瑚礁居民</p>
+                    <span class="badge bg-danger">极危物种</span>
+                    <p class="mt-2 small">以其美丽的龟壳而闻名，主要栖息在热带珊瑚礁区域。</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="species-card">
+                    <div class="species-icon">🐙</div>
+                    <h5>章鱼</h5>
+                    <p class="text-muted">海洋中的智慧生物</p>
+                    <span class="badge bg-success">无危物种</span>
+                    <p class="mt-2 small">具有高度发达的神经系统，能够解决复杂问题和使用工具。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 海洋守护者团队. 版权所有.</p>
+            <p class="mb-0">让我们共同守护这片蓝色星球</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function filterGallery(category) {
+            // 更新按钮状态
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // 筛选图片
+            const items = document.querySelectorAll('.gallery-item');
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+    <script src="js/backToTop.js"></script>
+    <script>
+        // 灯箱功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const modal = new bootstrap.Modal(document.getElementById('imageModal'));
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDescription = document.getElementById('modalDescription');
+            
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const img = this.querySelector('img');
+                    const caption = this.querySelector('.gallery-caption h5');
+                    const description = this.querySelector('.gallery-caption p');
+                    
+                    // 设置模态框内容
+                    modalImage.src = img.src.replace('400x250', '800x500'); // 使用更大尺寸的图片
+                    modalImage.alt = img.alt;
+                    modalTitle.textContent = caption ? caption.textContent : '海洋图片';
+                    modalDescription.textContent = description ? description.textContent : '';
+                    
+                    // 显示模态框
+                    modal.show();
+                });
+            });
+            
+            // 键盘导航支持
+            document.addEventListener('keydown', function(e) {
+                if (modal._element.classList.contains('show')) {
+                    if (e.key === 'Escape') {
+                        modal.hide();
+                    } else if (e.key === 'ArrowRight') {
+                        // 下一张图片功能可以在这里扩展
+                    } else if (e.key === 'ArrowLeft') {
+                        // 上一张图片功能可以在这里扩展
+                    }
+                }
+            });
+        });
+        </script>
+</body>
+</html>
